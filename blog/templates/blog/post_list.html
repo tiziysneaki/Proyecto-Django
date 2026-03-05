@@ -6,6 +6,12 @@
  Lista de Publicaciones
 {% endblock ul_title %}
 {% block ul %}
+<a href="{% url 'blog:post_create' %}" class="btn btn-primary mb-3" >Crear Publicacion</a>
+
+<form action="{% url 'blog:post_list' %}" method="get">
+    <input type="text" name="busqueda" placeholder="Buscar.." type="submit" class="form-control mb-3">
+</form>
+
 <ul class="list-group">
       {% for post in posts %}
       <a href="#" class="list-group-item list-group-item-action">

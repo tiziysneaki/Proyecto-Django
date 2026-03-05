@@ -7,4 +7,5 @@ from .models import Post
 class PostAdmin(admin.ModelAdmin):
     list_display = ["titulo", "autor", "estado", "fecha_publicacion"]
     list_filter = ["estado", "autor"]
-    ordering = ["-fecha_publicacion "]
+    raw_id_fields = ["autor"]
+    ordering = ["-fecha_publicacion"]
