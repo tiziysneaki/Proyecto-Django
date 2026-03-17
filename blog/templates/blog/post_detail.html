@@ -1,0 +1,19 @@
+{% extends "Main/base.html" %}
+{% block title %}
+ Detalle
+{% endblock title %}
+{% block ul_title %}
+ Vista en Detalle de " {{ post.titulo }} "
+{% endblock ul_title %}
+{% block ul %}
+    <ul>
+        <li>Autor: {{ object.autor }}</li>
+        <li>Titulo: {{ object.titulo }}</li>
+        <li>Contenido: {{ object.contenido }}</li>
+        <li>Fecha de Creacion: {{ object.fecha_publicacion }}</li>
+        <li>Estado: {{ object.estado }}</li>
+    </ul>
+    <div>
+        <a href="{% url 'blog:post_list' %}">Volver</a>
+    </div>
+{% endblock ul %}
