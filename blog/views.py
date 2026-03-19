@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect
 from .models import Post
 from django.conf import settings
 from .forms import PostForm
-from django.views.generic import ListView, DetailView, DeleteView
+from django.views.generic import ListView, DetailView, DeleteView, CreateView, UpdateView
 from django.urls import reverse_lazy
 print(settings.DATABASES)
 
@@ -28,6 +28,25 @@ def post_create(request):
     else:
         form = PostForm()
     return render(request, "blog/post_create.html", context= {"form":form})
+
+class PostCreateView(CreateView):
+    model = Post
+    form_class = PostForm
+    success_url = reverse_lazy("blog:post_list")
+
+    def form_valid(self, form):
+        if self.request.user.is_authenticated:
+            form.instance.autor = self.request.user
+        else:
+            form.add_error(None,"User must be logged in to create a post.")
+            return self.form_invalid(form)
+        return super().form_valid(form)
+
+class PostUpdateView(UpdateView):
+    model = Post
+    form_class = PostForm
+    success_url = reverse_lazy("blog:post_list")
+
 
 class PostListView(ListView):
     model = Post
