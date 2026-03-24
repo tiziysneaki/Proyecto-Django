@@ -35,7 +35,11 @@
                 </li>
                 {% if user.is_authenticated %}
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'Main:editar_perfil' %}">Ver Perfil</a>
+                        <a class="nav-link" href="{% url 'Main:editar_perfil' %}">
+                            {% if user.avatar.imagen %}
+                                <img src="{{ user.avatar.imagen.url }}" alt="" class="rounded-circle" width="25" height="25">
+                            {% endif %} {{ user.username }}
+                        </a>
                     </li>
                 {% endif %}
             </ul>

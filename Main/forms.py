@@ -1,6 +1,7 @@
 from django import forms
 from django.contrib.auth.forms import UserChangeForm
 from django.contrib.auth.models import User
+from .models import Avatar
 
 class EditUserForm(UserChangeForm):
     email = forms.EmailField(required=True, label="Email")
@@ -10,3 +11,8 @@ class EditUserForm(UserChangeForm):
     class Meta:
         model = User
         fields = ("email", "first_name", "last_name", "password")
+
+class AvatarForm(forms.ModelForm):
+    class Meta:
+        model = Avatar
+        fields = ["imagen"]

@@ -9,10 +9,11 @@
 {% endblock ul_title %}
 
 {% block ul %}
-    <form method="post">
+    <form method="post" enctype="multipart/form-data">
         {% csrf_token %}
         <table>
             {{ form.as_table }}
+            {{ avatar_form.as_table }}
         </table>
         <button type="submit">Guardar</button>
     </form>
