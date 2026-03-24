@@ -1,0 +1,16 @@
+{% extends "Main/base.html" %}
+
+{% block title %}
+    Ver Perfil
+{% endblock title %}
+
+{% block ul_title %}
+    Perfil de {{ user.username }}
+{% endblock ul_title %}
+
+{% block ul %}
+    <p>Nombre: {{ user.first_name }}</p>
+    <p>Apellido: {{ user.last_name }}</p>
+    <p>Email: {{ user.email }}</p>
+    <a href="{% url 'Main:editar_perfil' %}">Cambiar</a>
+{% endblock ul %}

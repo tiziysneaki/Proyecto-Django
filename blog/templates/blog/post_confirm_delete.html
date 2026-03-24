@@ -1,0 +1,17 @@
+{% extends "Main/base.html" %}
+{% block title %}
+ Confirmar eliminacion
+{% endblock title %}
+{% block ul_title %}
+    Borrar Publicacion?
+{% endblock ul_title %}
+{% block ul %}
+    <p class="fs-5">Borrar esta publicacion? {{ object }}</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Confirmar</button>
+    </form>
+    <div>
+        <a href="{% url 'blog:post_list' %}">Volver</a>
+    </div>
+{% endblock ul %}

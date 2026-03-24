@@ -1,0 +1,24 @@
+{% extends "Main/base.html" %}
+
+{% block title %}
+ v2
+{% endblock title %}
+
+{% block ul_title %}
+    {% if form.instance.pk %}
+        Editar
+    {% else %}
+        Publicar
+    {% endif %}
+{% endblock ul_title %}
+
+{% block ul %}
+    <form method="post">
+        {% csrf_token %}
+        <table>
+            {{ form.as_table }}
+        </table>
+        <input type="submit" value="Publicar">
+        <a href="{% url 'blog:post_list' %}">Cancelar</a>
+    </form>
+{% endblock ul %}
